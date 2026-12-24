@@ -16,7 +16,7 @@ schema_view = get_schema_view(
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('sales/', include('sales.urls')),
+    path('', include('sales.urls')),
      path(
         "api/docs/",
         schema_view.with_ui("swagger", cache_timeout=0),

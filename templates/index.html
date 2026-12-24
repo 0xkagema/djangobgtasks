@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Home - BgTasks with Django + Celery + Redis + some HTMX{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+
+        <div class="card shadow-sm border-0">
+
+            <div class="card-header bg-white py-3">
+                <h4 class="mb-1">Create a Sale</h4>
+                <p class="text-muted mb-0 small">
+                    Enter the sale details to generate a receipt.
+                </p>
+            </div>
+
+            <div class="card-body p-4">
+
+                <div id="sale-area">
+                    {% include 'sales/partials/sale_form.html' %}
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+{% endblock %}

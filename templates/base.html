@@ -1,0 +1,35 @@
+{% load static django_htmx %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        {% block title %}BgTasks with Django + Celery + Redis + some HTMX{% endblock %}
+    </title>
+
+    {% block css %}
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+    {% endblock %}
+</head>
+
+<body hx-headers='{"x-csrftoken": "{{ csrf_token }}"}'>
+
+    {% block content %}
+    {% endblock content %}
+    {% block javascript %}
+
+    {% htmx_script %}
+    <script src="{%static 'js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'js/base.js' %}"></script>
+
+    {% endblock javascript %}
+</body>
+
+</html>
