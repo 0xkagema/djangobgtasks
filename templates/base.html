@@ -18,9 +18,9 @@
 
 <body hx-headers='{"x-csrftoken": "{{ csrf_token }}"}'>
 
-    {% block content %}
-    {% endblock content %}
-
+    <div class="container py-5">
+        {% block content %}{% endblock %}
+    </div>
 
     {% block javascript %}
 
