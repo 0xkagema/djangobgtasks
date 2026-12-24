@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Sale Receipt</title>
+
+    <style>
+        @page {
+            size: A4;
+            margin: 20mm;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #333;
+            font-size: 13px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .receipt {
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            padding-bottom: 25px;
+            border-bottom: 2px solid #222;
+        }
+
+        .header h1 {
+            font-size: 26px;
+            letter-spacing: 3px;
+            margin: 0;
+        }
+
+        .header p {
+            color: #777;
+            margin: 5px 0 0;
+        }
+
+        .receipt-meta {
+            margin: 25px 0;
+        }
+
+        .meta-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .label {
+            color: #777;
+        }
+
+        .value {
+            font-weight: bold;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th {
+            text-align: left;
+            background: #f3f3f3;
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .right {
+            text-align: right;
+        }
+
+        .total-section {
+            margin-top: 25px;
+            text-align: right;
+        }
+
+        .total-label {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .total-amount {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .footer {
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            text-align: center;
+            color: #888;
+            font-size: 11px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 12px;
+            background: #e8f5e9;
+            color: #2e7d32;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="receipt">
+
+        <div class="header">
+            <h1>SALES RECEIPT</h1>
+            <p>Thank you for your purchase</p>
+        </div>
+
+        <div class="receipt-meta">
+
+            <div class="meta-row">
+                <span class="label">Receipt Number</span>
+                <span class="value">{{ receipt.receipt_number }}</span>
+            </div>
+
+            <div class="meta-row">
+                <span class="label">Sale ID</span>
+                <span class="value">#{{ sale.id }}</span>
+            </div>
+
+            <div class="meta-row">
+                <span class="label">Date</span>
+                <span class="value">
+                    {{ sale.sale_date|date:"d M Y, H:i" }}
+                </span>
+            </div>
+
+            <div class="meta-row">
+                <span class="label">Status</span>
+                <span class="status">COMPLETED</span>
+            </div>
+
+        </div>
+
+        <div class="section-title">Purchase Details</div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th class="right">Quantity</th>
+                    <th class="right">Unit Price</th>
+                    <th class="right">Total</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>{{ sale.product_name }}</td>
+                    <td class="right">{{ sale.quantity }}</td>
+                    <td class="right">${{ sale.price|floatformat:2 }}</td>
+                    <td class="right">${{ total|floatformat:2 }}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="total-section">
+            <div class="total-label">Grand Total</div>
+            <div class="total-amount">
+                ${{ total|floatformat:2 }}
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Thank you for doing business with us!</p>
+            <p>
+                This receipt was electronically generated.
+                No signature is required.
+            </p>
+            <p>Receipt: {{ receipt.receipt_number }}</p>
+        </div>
+
+    </div>
+</body>
+
+</html>

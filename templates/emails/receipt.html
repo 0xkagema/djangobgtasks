@@ -1,0 +1,60 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sale Receipt</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 40px;
+            color: #333;
+        }
+
+        .receipt {
+            max-width: 600px;
+            margin: auto;
+            border: 1px solid #ddd;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .details {
+            margin-top: 30px;
+        }
+
+        .details p {
+            margin: 12px 0;
+        }
+
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+    <div class="receipt">
+        <h1>SALE RECEIPT</h1>
+
+        <div class="details">
+            <p><strong>Receipt:</strong> {{ receipt.receipt_number }}</p>
+            <p><strong>Product:</strong> {{ sale.product_name }}</p>
+            <p><strong>Quantity:</strong> {{ sale.quantity }}</p>
+            <p><strong>Unit Price:</strong> ${{ sale.price }}</p>
+            <p><strong>Total:</strong> ${{ total }}</p>
+            <p><strong>Date:</strong> {{ sale.sale_date }}</p>
+        </div>
+
+        <div class="footer">
+            Thank you for your purchase!
+        </div>
+    </div>
+</body>
+</html>
